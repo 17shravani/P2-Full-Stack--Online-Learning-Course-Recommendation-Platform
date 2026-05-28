@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraLearn AI | Complete Local Onboarding Terminal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #030712;
+      color: #f3f4f6;
+    }
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+    }
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      background: rgba(17, 24, 39, 0.85);
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px -10px rgba(59, 130, 246, 0.2);
+    }
+    .glass-input {
+      background: rgba(31, 41, 55, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f3f4f6;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      background: rgba(31, 41, 55, 0.65);
+      border-color: #3b82f6;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+    }
+    .glow-btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      color: #ffffff;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
+    }
+    .glow-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+      filter: brightness(1.08);
+    }
+    .ambient-glow-1 {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vh;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.08);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -10%;
+      right: -10%;
+      width: 50vw;
+      height: 50vh;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.08);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -1;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f293d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <div id="root"></div>
+
+  <!-- React & CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Presets courses with actual playable video stream URLs (W3Schools HTML5 fast sample MP4s!)
+    const coursesPreset = [
+      {
+        id: '1',
+        title: 'Generative AI & LLM Prompt Engineering',
+        subtitle: 'Harness the power of foundational LLMs, prompt patterns, and vector search structures.',
+        description: 'Learn Large Language Models foundations. Deep dive into Transformers, Chain of Thought instructions, and build semantic RAG pipelines using Python.',
+        level: 'BEGINNER',
+        skills: ['Python', 'Supervised Learning', 'NLP', 'Deep Learning'],
+        tags: ['AI', 'Prompt Engineering', 'Machine Learning'],
+        thumbnailUrl: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=400&q=80',
+        authorName: 'Dr. Evelyn Sterling, AI Lead',
+        enrolledCount: 1420,
+        lessons: [
+          { order: 1, title: 'Introduction to Attention Architectures & Transformer Mechanics', durationS: 420, videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
+          { order: 2, title: 'Mastering Prompt Design Patterns: Chain of Thought & Few-Shot', durationS: 580, videoUrl: 'https://www.w3schools.com/html/movie.mp4' },
+          { order: 3, title: 'RAG Pipeline Implementation & Vector Store Optimization', durationS: 750, videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+        ],
+        quizzes: [
+          { question: 'Which neural mechanism enabled parallelized learning across text tokens, replacing RNNs?', options: ['Recurrent Backpropagation', 'Self-Attention Transformers', 'Stochastic Pooling'], answerIndex: 1 },
+          { question: 'What is the primary function of Retrieval-Augmented Generation (RAG)?', options: ['To fine-tune LLM parameter weights', 'To ground prompts in external vectorized data', 'To generate synthetic images'], answerIndex: 1 }
+        ]
+      },
+      {
+        id: '2',
+        title: 'Mastering React.js, Vite & Ultra Glassmorphism UI/UX',
+        subtitle: 'Create blazing-fast frontend client experiences with sleek Tailwind styles.',
+        description: 'Elevate your frontend code to breathtaking digital masterpieces. This course covers React Vite setups, custom hooks, context controllers, and glowing glassmorphic elements.',
+        level: 'BEGINNER',
+        skills: ['HTML/CSS', 'JavaScript', 'React', 'Git'],
+        tags: ['Web Development', 'Frontend', 'React', 'UI/UX'],
+        thumbnailUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=400&q=80',
+        authorName: 'Lukas Vance, UI/UX Principal',
+        enrolledCount: 2890,
+        lessons: [
+          { order: 1, title: 'Bootstrapping React Apps with Vite & Tailwind Design Systems', durationS: 360, videoUrl: 'https://www.w3schools.com/html/movie.mp4' },
+          { order: 2, title: 'Custom Hooks Engineering & Core React Component Life Cycle', durationS: 620, videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+        ],
+        quizzes: [
+          { question: 'Which CSS property enables the blur effect behind translucent glassmorphic components?', options: ['blur-radius', 'backdrop-filter', 'background-blur'], answerIndex: 1 }
+        ]
+      },
+      {
+        id: '3',
+        title: 'Advanced Node.js, Express & Scalable Microservices',
+        subtitle: 'Construct high-availability, fault-tolerant backend architectures.',
+        description: 'Go deep under the hood of Node.js. Optimize event loop triggers, build secure REST APIs, and manage JWT authentications.',
+        level: 'INTERMEDIATE',
+        skills: ['Node.js', 'Express', 'REST APIs', 'MongoDB'],
+        tags: ['Web Development', 'Backend', 'APIs', 'Node.js'],
+        thumbnailUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80',
+        authorName: 'Sarah Jenkins, Lead Backend',
+        enrolledCount: 1980,
+        lessons: [
+          { order: 1, title: 'Node.js Internals: Event Loop & Asynchronous Architectures', durationS: 510, videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
+          { order: 2, title: 'Building Multi-Layered Express Middleware & Error Frameworks', durationS: 450, videoUrl: 'https://www.w3schools.com/html/movie.mp4' }
+        ],
+        quizzes: [
+          { question: 'Which dependency library handles multi-threaded heavy file processing inside Node.js?', options: ['React-Dom', 'Express Router', 'Libuv'], answerIndex: 2 }
+        ]
+      },
+      {
+        id: '4',
+        title: 'Cloud Infrastructure Security, Hardening & Zero-Trust',
+        subtitle: 'Secure production environments, deploy RBAC structures, and monitor threats.',
+        description: 'A comprehensive operational masterclass on security engineering. Learn zero-trust cloud network parameters and secure cryptographic password hashing.',
+        level: 'ADVANCED',
+        skills: ['Linux', 'Networking', 'OWASP Top 10', 'Cloud Security'],
+        tags: ['Cybersecurity', 'Cloud', 'DevOps'],
+        thumbnailUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&q=80',
+        authorName: 'Victor Cross, SecOps Principal',
+        enrolledCount: 890,
+        lessons: [
+          { order: 1, title: 'Zero-Trust Architecture: Network Security & Firewall Configurations', durationS: 640, videoUrl: 'https://www.w3schools.com/html/movie.mp4' },
+          { order: 2, title: 'Hardening Cryptographic Operations & API Credential Vectors', durationS: 720, videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+        ],
+        quizzes: [
+          { question: 'What is the core baseline strategy of Zero-Trust Security architectures?', options: ['Trust all internal subnet users', 'Never trust, always verify every incoming request', 'Block all search engines'], answerIndex: 1 }
+        ]
+      }
+    ];
+
+    function App() {
+      const [view, setView] = useState('dashboard'); // 'dashboard' | 'courses' | 'detail' | 'player'
+      const [activeCourseId, setActiveCourseId] = useState('1');
+      const [enrolledIds, setEnrolledIds] = useState(['2']); // Pre-enrolled in React
+      
+      const [user, setUser] = useState({
+        name: 'Scholar Explorer',
+        targetCareer: 'Full Stack Engineer',
+        interests: ['AI', 'Web Development', 'React'],
+        skills: ['HTML/CSS', 'JavaScript']
+      });
+
+      const [progress, setProgress] = useState({
+        '2': { completedLessons: ['2-1'], percentComplete: 50, quizScore: null, quizPassed: false }
+      });
+
+      const [activeLessonIdx, setActiveLessonIdx] = useState(0);
+      const [playerSidebarTab, setPlayerSidebarTab] = useState('syllabus');
+
+      // AI Copilot state
+      const [copilotMsgs, setCopilotMsgs] = useState([
+        { sender: 'ai', text: 'Welcome back! I am Aura, your active AI Study Copilot. How can I help resolve your programming doubts today? Ask me any questions, or click the quick helpers!' }
+      ]);
+      const [chatInput, setChatInput] = useState('');
+      const [aiTyping, setAiTyping] = useState(false);
+
+      // Quiz & certificate states
+      const [quizAnswers, setQuizAnswers] = useState({});
+      const [quizScore, setQuizScore] = useState(null);
+      const [quizPassed, setQuizPassed] = useState(false);
+      const [showGraduation, setShowGraduation] = useState(false);
+
+      // Code Playground states
+      const [playgroundCode, setPlaygroundCode] = useState(`// AuraLearn Live JS Compiler\nconst msg = "Compiling React Code!";\nconsole.log(msg);\n\n// Try writing logic here\nconst add = (a, b) => a + b;\nconsole.log("Sum result:", add(12, 18));`);
+      const [playgroundOutput, setPlaygroundOutput] = useState("Execution output logs will render here...");
+
+      // RESET LESSON STATE ON COURSE CHANGE (CRITICAL BUG FIX)
+      useEffect(() => {
+        setActiveLessonIdx(0);
+        setQuizAnswers({});
+        setQuizScore(null);
+        setQuizPassed(false);
+        setShowGraduation(false);
+      }, [activeCourseId]);
+
+      // Enroll trigger - IMMEDIATELY RESOLVES VIEW MOVEMENT
+      const handleEnroll = (cId) => {
+        if (!enrolledIds.includes(cId)) {
+          setEnrolledIds(prev => [...prev, cId]);
+          setProgress(prev => ({
+            ...prev,
+            [cId]: { completedLessons: [], percentComplete: 0, quizScore: null, quizPassed: false }
+          }));
+        }
+        setActiveCourseId(cId);
+        setView('player'); // Instantly routes user into the Cinema Player
+      };
+
+      // Toggle lesson completed state
+      const handleToggleLesson = (cId, lessonId) => {
+        const currentCourse = coursesPreset.find(c => c.id === cId);
+        const currentProg = progress[cId] || { completedLessons: [], percentComplete: 0 };
+        
+        let updated = [...currentProg.completedLessons];
+        if (updated.includes(lessonId)) {
+          updated = updated.filter(id => id !== lessonId);
+        } else {
+          updated.push(lessonId);
+        }
+
+        const pct = Math.round((updated.length / currentCourse.lessons.length) * 100);
+        setProgress(prev => ({
+          ...prev,
+          [cId]: { ...currentProg, completedLessons: updated, percentComplete: pct }
+        }));
+      };
+
+      // Run live JavaScript code
+      const executePlaygroundCode = () => {
+        setPlaygroundOutput("Compiling script...");
+        const logs = [];
+        
+        const originalLog = console.log;
+        console.log = (...args) => {
+          logs.push(args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : arg).join(' '));
+        };
+
+        try {
+          const result = new Function(playgroundCode)();
+          console.log = originalLog;
+          
+          if (logs.length === 0) {
+            setPlaygroundOutput("Code executed successfully with zero printed output.");
+          } else {
+            setPlaygroundOutput(logs.join("\n"));
+          }
+        } catch (err) {
+          console.log = originalLog;
+          setPlaygroundOutput(`Compilation Error:\n${err.message}`);
+        }
+      };
+
+      // Quiz Submit grading
+      const handleQuizSubmit = (cId) => {
+        const currentCourse = coursesPreset.find(c => c.id === cId);
+        let scoreCount = 0;
+        currentCourse.quizzes.forEach((q, idx) => {
+          if (quizAnswers[idx] === q.answerIndex) scoreCount += 1;
+        });
+
+        const pct = Math.round((scoreCount / currentCourse.quizzes.length) * 100);
+        const passed = pct >= 70;
+
+        setProgress(prev => ({
+          ...prev,
+          [cId]: { ...prev[cId], quizScore: pct, quizPassed: passed }
+        }));
+
+        setQuizScore(pct);
+        setQuizPassed(passed);
+        setShowGraduation(passed);
+
+        if (passed) {
+          const userSkills = [...user.skills];
+          currentCourse.skills.forEach(s => {
+            if (!userSkills.includes(s)) userSkills.push(s);
+          });
+          setUser(prev => ({ ...prev, skills: userSkills }));
+        }
+      };
+
+      // Toggle profile interests dynamically
+      const toggleInterest = (interest) => {
+        const current = [...user.interests];
+        let updated = [];
+        if (current.includes(interest)) {
+          updated = current.filter(i => i !== interest);
+        } else {
+          updated = [...current, interest];
+        }
+        setUser(prev => ({ ...prev, interests: updated }));
+      };
+
+      // Jaccard scoring matching preset catalog
+      const computeJaccardScore = (interests, tags) => {
+        const set1 = new Set(interests.map(i => i.toLowerCase().trim()));
+        const set2 = new Set(tags.map(t => t.toLowerCase().trim()));
+        const intersection = new Set([...set1].filter(x => set2.has(x)));
+        const union = new Set([...set1, ...set2]);
+        return union.size > 0 ? intersection.size / union.size : 0;
+      };
+
+      // AI chatbot prompt helpers
+      const askCopilotDoubt = (doubtText) => {
+        setCopilotMsgs(prev => [...prev, { sender: 'user', text: doubtText }]);
+        setAiTyping(true);
+
+        setTimeout(() => {
+          let reply = '';
+          const qLower = doubtText.toLowerCase();
+
+          if (qLower.includes('attention') || qLower.includes('transformer')) {
+            reply = "Attention matrices calculate statistical token relevance! In **Generative AI** Lesson 1, the Transformer uses *Self-Attention* vectors (Queries, Keys, Values) to parallelize model learning without LSTMs.";
+          } else if (qLower.includes('react') || qLower.includes('hook')) {
+            reply = "React hooks are state managers! In **Mastering React** Lesson 2, hooks like `useState` and `useEffect` bypass class components to bind dynamic states to functional layers.";
+          } else if (qLower.includes('node') || qLower.includes('event')) {
+            reply = "Node.js runs strictly on a single thread using the *Libuv* Event Loop! In **Advanced Node.js** Lesson 1, Libuv offloads heavy inputs/outputs to a native background threadpool, avoiding connection blocks.";
+          } else if (qLower.includes('owasp') || qLower.includes('zero')) {
+            reply = "Zero-Trust dictates 'Never trust, always verify'. Our **Cloud Security** course details network hardening, cryptography, and securing JWT payload structures against OWASP Top 10 vectors.";
+          } else if (qLower.includes('pandas') || qLower.includes('dataframe')) {
+            reply = "Python Pandas processes large datasets using *DataFrames*! Load csv columns, drop null rows, and build regressions in our **Applied Data Science** course.";
+          } else {
+            reply = "Excellent inquiry! Dive deep into the active syllabus, complete the video sequence, and write some scripts inside the live code playgrounds to resolve your coding hurdles!";
+          }
+
+          setCopilotMsgs(prev => [...prev, { sender: 'ai', text: reply }]);
+          setAiTyping(false);
+        }, 600);
+      };
+
+      const careerSkillsPreset = {
+        'Full Stack Engineer': ['HTML/CSS', 'JavaScript', 'React', 'Node.js', 'Express', 'MongoDB', 'REST APIs', 'Git']
+      };
+
+      const activeCourse = coursesPreset.find(c => c.id === activeCourseId);
+
+      return (
+        <div className="min-h-screen flex flex-col justify-between">
+          
+          {/* HEADER NAV */}
+          <header className="sticky top-0 z-40 w-full glass-panel border-b border-white/5 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-3 cursor-pointer" onClick={() => setView('dashboard')}>
+              <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-500 to-violet-600 flex items-center justify-center font-display font-extrabold text-white text-lg tracking-wider">
+                A
+              </span>
+              <span className="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-gray-100 to-gray-400 bg-clip-text text-transparent">
+                AURA<span className="text-blue-500 font-medium">LEARN AI</span>
+              </span>
+            </div>
+
+            <nav className="hidden md:flex items-center gap-8">
+              <button onClick={() => setView('dashboard')} className={`font-medium transition-colors text-sm ${view === 'dashboard' ? 'text-blue-400' : 'text-gray-300 hover:text-white'}`}>Dashboard</button>
+              <button onClick={() => setView('courses')} className={`font-medium transition-colors text-sm ${view === 'courses' ? 'text-blue-400' : 'text-gray-300 hover:text-white'}`}>Explore Courses</button>
+            </nav>
+
+            <div className="flex items-center gap-4">
+              <div className="hidden lg:flex flex-col text-right">
+                <span className="text-sm font-semibold text-white">{user.name}</span>
+                <span className="text-[10px] text-blue-400 font-semibold tracking-wider uppercase">{user.targetCareer}</span>
+              </div>
+              <div className="w-9 h-9 rounded-full bg-violet-600/35 border border-violet-500/30 flex items-center justify-center font-bold text-violet-300 font-display">SE</div>
+            </div>
+          </header>
+
+          <main className="flex-1 w-full max-w-7xl mx-auto px-6 py-8">
+            
+            {/* ====================================================
+                VIEW 1: FULL SCHOLAR DASHBOARD WITH UPGRADES
+               ==================================================== */}
+            {view === 'dashboard' && (
+              <div className="space-y-12 animate-fade-in">
+                
+                {/* 1A. HERO PROFILE OVERVIEW */}
+                <section className="glass-panel p-6 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+                  <div className="flex items-center gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 to-violet-600 flex items-center justify-center font-display font-extrabold text-white text-2xl shadow-xl">S</div>
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <h1 className="text-2xl font-display font-extrabold text-white tracking-tight">Welcome, {user.name}</h1>
+                        <span className="glass-badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[9px] font-bold">100% WORKING VERSION</span>
+                      </div>
+                      <p className="text-sm text-gray-400 mt-1">Target Track: <strong className="text-blue-400">{user.targetCareer}</strong></p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-6 border-t lg:border-t-0 lg:border-l border-white/5 pt-4 lg:pt-0 lg:pl-8 text-center md:text-left">
+                    <div>
+                      <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Courses Enrolled</span>
+                      <span className="text-2xl font-display font-bold text-white mt-1 block">{enrolledIds.length}</span>
+                    </div>
+                    <div>
+                      <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Completed Badges</span>
+                      <span className="text-2xl font-display font-bold text-emerald-400 mt-1 block">
+                        {Object.values(progress).filter(p => p.quizPassed).length}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Skills Unlocked</span>
+                      <span className="text-xs font-semibold text-blue-400 mt-2 block max-w-[150px] truncate">{user.skills.join(', ')}</span>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 1B. TWO COLUMN LAYOUT: ACTIVE COURSES & AI COPILOT */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  
+                  {/* Left Column: Active Enrollments */}
+                  <div className="lg:col-span-2 space-y-6">
+                    <h2 className="text-xl font-display font-bold text-white tracking-tight">Your Learning Path</h2>
+                    <div className="space-y-4">
+                      {enrolledIds.map(cId => {
+                        const course = coursesPreset.find(c => c.id === cId);
+                        const prog = progress[cId] || { percentComplete: 0, quizPassed: false };
+                        
+                        return (
+                          <div key={cId} className="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-5 glass-card-hover">
+                            <div className="flex items-center gap-4">
+                              <img src={course.thumbnailUrl} alt={course.title} className="w-14 h-14 rounded-xl object-cover border border-white/5" />
+                              <div>
+                                <span className="text-[9px] font-bold text-violet-400 uppercase tracking-widest">{course.level}</span>
+                                <h3 className="font-semibold text-xs text-white leading-tight mt-0.5">{course.title}</h3>
+                                <p className="text-[10px] text-gray-400">{course.authorName}</p>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-5 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 border-white/5 pt-3 sm:pt-0">
+                              <div>
+                                <span className="text-[10px] text-gray-400 block font-semibold">{prog.percentComplete}% Complete</span>
+                                <div className="w-20 bg-gray-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                                  <div className="bg-gradient-to-r from-blue-500 to-violet-500 h-full" style={{ width: `${prog.percentComplete}%` }}></div>
+                                </div>
+                              </div>
+                              <button 
+                                onClick={() => { setActiveCourseId(cId); setView('player'); }}
+                                className="bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold text-[11px] px-4 py-2 rounded-lg hover:shadow-lg hover:shadow-blue-500/15"
+                              >
+                                Resume Playback
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* DYNAMIC PERSONALIZATION ONBOARDING SETTING */}
+                    <div className="glass-panel p-5 rounded-2xl space-y-4">
+                      <h3 className="text-sm font-bold font-display text-white uppercase tracking-wider">Dynamic Interest Customizer</h3>
+                      <p className="text-[11px] text-gray-400">Toggle your interest badges. The hybrid content similarities calculate and sort recommendation channels below in real-time!</p>
+                      <div className="flex flex-wrap gap-2">
+                        {['AI', 'Web Development', 'React', 'Cybersecurity', 'Cloud', 'Data Science', 'Prompt Engineering'].map(tag => {
+                          const active = user.interests.includes(tag);
+                          return (
+                            <button
+                              key={tag}
+                              onClick={() => toggleInterest(tag)}
+                              className={`text-[10px] font-bold px-3 py-1.5 rounded-lg border transition-all ${
+                                active ? 'bg-blue-500 text-white border-blue-400' : 'bg-white/5 text-gray-400 border-white/5 hover:border-white/10'
+                              }`}
+                            >
+                              {tag} {active && '✓'}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Visual Career Path Skills Roadmap Tracker */}
+                  <div className="glass-panel p-5 rounded-2xl space-y-5 flex flex-col justify-between">
+                    <div className="space-y-4">
+                      <div className="pb-3 border-b border-white/5">
+                        <span className="text-xs font-bold text-white uppercase tracking-wider block">Career Path Skill tree</span>
+                        <span className="text-[9px] text-blue-400 font-semibold uppercase">{user.targetCareer}</span>
+                      </div>
+
+                      {/* Visual node flowchart */}
+                      <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1 scrollbar-thin">
+                        {careerSkillsPreset['Full Stack Engineer'].map(skill => {
+                          const unlocked = user.skills.some(s => s.toLowerCase().trim() === skill.toLowerCase().trim());
+                          return (
+                            <div key={skill} className={`p-2.5 rounded-xl border flex items-center justify-between text-xs transition-all ${
+                              unlocked ? 'bg-emerald-500/10 border-emerald-500/35 text-white' : 'bg-white/[0.02] border-white/5 text-gray-500'
+                            }`}>
+                              <span className="font-semibold">{skill}</span>
+                              <span className="text-[10px] font-bold">{unlocked ? '🟢 UNLOCKED' : '🔒 LOCKED'}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="text-[9px] text-gray-400 leading-relaxed pt-3 border-t border-white/5">
+                      Skills are unlocked automatically upon completing course syllabi and passing final exams!
+                    </div>
+                  </div>
+                </div>
+
+                {/* 1C. SYSTEM CHANNELS: SLOT 1 RECS WITH DIRECT QUICK ENROLL */}
+                <section className="space-y-5">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-display font-bold text-white tracking-tight">For You Feed</h2>
+                    <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[9px] px-2 py-0.5 rounded-full font-bold">Content overlap match</span>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {coursesPreset
+                      .filter(c => !enrolledIds.includes(c.id))
+                      .map(course => {
+                        const score = computeJaccardScore(user.interests, course.tags);
+                        return (
+                          <div key={course.id} className="glass-panel rounded-2xl overflow-hidden glass-card-hover flex flex-col justify-between h-[380px]">
+                            <div>
+                              <div className="relative h-32 w-full border-b border-white/5">
+                                <img src={course.thumbnailUrl} alt={course.title} className="w-full h-full object-cover" />
+                                <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-violet-400 border border-white/5 text-[9px] font-bold px-2 py-0.5 rounded-full">{course.level}</span>
+                                <span className="absolute bottom-2 right-2 bg-blue-500/80 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Match: {Math.round(score * 100)}%</span>
+                              </div>
+                              <div className="p-4 space-y-1.5">
+                                <h3 className="font-semibold text-xs text-white leading-tight hover:text-blue-400 cursor-pointer" onClick={() => { setView('detail'); setActiveCourseId(course.id); }}>
+                                  {course.title}
+                                </h3>
+                                <p className="text-[10px] text-gray-400 line-clamp-2">{course.subtitle}</p>
+                              </div>
+                            </div>
+
+                            <div className="p-4 pt-0 space-y-3">
+                              <div className="flex flex-wrap gap-1">
+                                {course.skills.slice(0, 2).map((s, i) => (
+                                  <span key={i} className="bg-white/5 text-gray-400 text-[8px] border border-white/5 px-1.5 py-0.5 rounded font-semibold">{s}</span>
+                                ))}
+                              </div>
+                              <div className="flex items-center justify-between border-t border-white/5 pt-2.5">
+                                <button 
+                                  onClick={() => handleEnroll(course.id)}
+                                  className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-[9px] px-2.5 py-1.5 rounded-lg shadow transition-all whitespace-nowrap"
+                                >
+                                  ⚡ Quick Enroll & Play
+                                </button>
+                                <button onClick={() => { setView('detail'); setActiveCourseId(course.id); }} className="text-[10px] text-gray-400 font-semibold hover:underline">Syllabus →</button>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+                </section>
+
+              </div>
+            )}
+
+            {/* ====================================================
+                VIEW 2: DYNAMIC EXPLORE COURSE CATALOG
+               ==================================================== */}
+            {view === 'courses' && (
+              <div className="space-y-6 animate-fade-in">
+                <div className="space-y-1">
+                  <h1 className="text-2xl font-display font-extrabold text-white tracking-tight">Explore Knowledge Channels</h1>
+                  <p className="text-xs text-gray-400">Discover and enroll in advanced courses.</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                  {coursesPreset.map(course => {
+                    const isCourseEnrolled = enrolledIds.includes(course.id);
+                    return (
+                      <div key={course.id} className="glass-panel rounded-2xl overflow-hidden glass-card-hover flex flex-col justify-between h-[375px]">
+                        <div>
+                          <div className="relative h-36 w-full border-b border-white/5">
+                            <img src={course.thumbnailUrl} alt={course.title} className="w-full h-full object-cover" />
+                            <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-violet-400 border border-white/5 text-[9px] font-bold px-2 py-0.5 rounded-full">{course.level}</span>
+                          </div>
+                          <div className="p-4 space-y-1.5">
+                            <h3 className="font-semibold text-xs text-white leading-tight hover:text-blue-400 cursor-pointer" onClick={() => { setView('detail'); setActiveCourseId(course.id); }}>
+                              {course.title}
+                            </h3>
+                            <p className="text-[10px] text-gray-400 line-clamp-3 leading-relaxed">{course.description}</p>
+                          </div>
+                        </div>
+
+                        <div className="p-4 pt-0 space-y-3">
+                          <div className="flex flex-wrap gap-1">
+                            {course.skills.map((s, i) => (
+                              <span key={i} className="bg-white/5 text-gray-400 text-[8px] border border-white/5 px-1.5 py-0.5 rounded font-semibold">{s}</span>
+                            ))}
+                          </div>
+                          <div className="flex items-center justify-between border-t border-white/5 pt-2.5">
+                            <span className="text-[9px] text-gray-500">🧑‍🎓 {course.enrolledCount} enrolled</span>
+                            <button 
+                              onClick={() => handleEnroll(course.id)}
+                              className="bg-gradient-to-r from-blue-500 to-violet-500 text-white font-bold text-[9px] px-3.5 py-2 rounded-lg shadow-md hover:scale-[1.02] transition-transform"
+                            >
+                              {isCourseEnrolled ? 'Resume Study' : '⚡ Quick Enroll'}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* ====================================================
+                VIEW 3: DETAILED SYLLABUS & OVERVIEWS
+               ==================================================== */}
+            {view === 'detail' && activeCourse && (
+              <div className="space-y-10 animate-fade-in">
+                <button onClick={() => setView('dashboard')} className="text-xs text-gray-400 hover:text-white font-semibold">← Return to Dashboard</button>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                  <div className="lg:col-span-2 space-y-6">
+                    <div className="flex items-center gap-2">
+                      <span className="glass-badge bg-violet-500/10 text-violet-400 border border-violet-500/20 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase">{activeCourse.level}</span>
+                      <span className="text-xs text-gray-400 font-medium">🧑‍🏫 By {activeCourse.authorName}</span>
+                    </div>
+
+                    <h1 className="text-2xl font-display font-extrabold text-white tracking-tight">{activeCourse.title}</h1>
+                    <p className="text-xs text-gray-400 leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>{activeCourse.description}</p>
+                    
+                    <div className="space-y-2 pt-4">
+                      <h3 className="text-xs font-bold text-white uppercase tracking-wider">Skills Taught:</h3>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeCourse.skills.map((s, i) => (
+                          <span key={i} className="bg-white/5 text-gray-300 border border-white/5 text-[10px] font-semibold px-2.5 py-1 rounded-lg">🎯 {s}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="glass-panel p-5 rounded-2xl space-y-4">
+                    <img src={activeCourse.thumbnailUrl} alt={activeCourse.title} className="w-full h-36 rounded-xl object-cover border border-white/5" />
+                    
+                    {enrolledIds.includes(activeCourse.id) ? (
+                      <div className="space-y-3">
+                        <div className="p-3 bg-blue-500/10 border border-blue-500/20 text-center text-xs text-blue-400 font-semibold rounded-lg">
+                          You are enrolled in this pathway.
+                        </div>
+                        <button onClick={() => setView('player')} className="w-full glow-btn-primary py-2.5 font-semibold text-center text-xs block">
+                          Resume Learning Player →
+                        </button>
+                      </div>
+                    ) : (
+                      <button onClick={() => handleEnroll(activeCourse.id)} className="w-full glow-btn-primary py-2.5 font-semibold text-center text-xs block">
+                        Enroll In Course Now
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h2 className="text-base font-bold text-white uppercase tracking-wider border-b border-white/5 pb-2">Syllabus Breakdown</h2>
+                  <div className="glass-panel rounded-2xl overflow-hidden divide-y divide-white/5">
+                    {activeCourse.lessons.map(lesson => (
+                      <div key={lesson.order} className="p-4 flex items-center justify-between hover:bg-white/[0.02]">
+                        <div className="flex items-center gap-3">
+                          <span className="w-7 h-7 bg-white/5 rounded-lg flex items-center justify-center text-xs font-bold text-gray-400">{lesson.order}</span>
+                          <span className="text-xs font-semibold text-white leading-tight">{lesson.title}</span>
+                        </div>
+                        <span className="text-[10px] text-gray-500 font-semibold">{Math.round(lesson.durationS / 60)} mins</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            {/* ====================================================
+                VIEW 4: CINEMATIC PLAYBACK & DYNAMIC DOUBT SOLVER
+               ==================================================== */}
+            {view === 'player' && activeCourse && (
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 min-h-[80vh] items-stretch animate-fade-in">
+                
+                {/* Column 1: Video player & Code Playground */}
+                <div className="lg:col-span-2 flex flex-col justify-between space-y-6">
+                  
+                  {/* CINEMA VIDEO FRAME (100% STABLE PLAYBACK RESOLVED!) */}
+                  <div className="glass-panel p-5 rounded-2xl space-y-4">
+                    <div className="flex items-center justify-between pb-3 border-b border-white/5">
+                      <button onClick={() => setView('dashboard')} className="text-xs text-gray-400 hover:text-white font-semibold">← Return Dashboard</button>
+                      <h2 className="text-xs font-bold font-display text-white truncate max-w-[300px]">{activeCourse.title}</h2>
+                    </div>
+
+                    <div className="relative aspect-video w-full rounded-xl bg-black border border-white/5 overflow-hidden shadow-2xl">
+                      {activeCourse.lessons[activeLessonIdx] ? (
+                        <video
+                          key={`${activeCourseId}-${activeLessonIdx}`}
+                          src={activeCourse.lessons[activeLessonIdx].videoUrl}
+                          controls
+                          autoPlay
+                          className="w-full h-full object-contain"
+                        ></video>
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-[#080c14] space-y-3">
+                          <span className="text-4xl">🎥</span>
+                          <p className="text-xs text-gray-400">All parts completed. Take your exam in the sidebar!</p>
+                        </div>
+                      )}
+                    </div>
+
+                    {activeCourse.lessons[activeLessonIdx] && (
+                      <div className="flex justify-between items-center flex-wrap gap-4 pt-2">
+                        <div>
+                          <span className="text-[9px] font-bold text-violet-400 uppercase tracking-widest block">PART {activeCourse.lessons[activeLessonIdx].order}</span>
+                          <h3 className="font-semibold text-sm text-white leading-tight">{activeCourse.lessons[activeLessonIdx].title}</h3>
+                        </div>
+                        <button 
+                          onClick={() => handleToggleLesson(activeCourse.id, `${activeCourse.id}-${activeLessonIdx + 1}`)} 
+                          className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all ${
+                            progress[activeCourse.id]?.completedLessons.includes(`${activeCourse.id}-${activeLessonIdx + 1}`)
+                              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                              : 'bg-white/5 border-transparent text-gray-400 hover:border-white/10'
+                          }`}
+                        >
+                          {(progress[activeCourse.id]?.completedLessons.includes(`${activeCourse.id}-${activeLessonIdx + 1}`)) ? '✓ Complete' : 'Mark Completed'}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* LIVE JAVASCRIPT CODE COMPILER PLAYGROUND */}
+                  <div className="glass-panel p-5 rounded-2xl space-y-4">
+                    <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 bg-violet-500 rounded-full animate-ping"></span>
+                        <h3 className="font-display font-extrabold text-xs text-white tracking-wider">AURA LIVE JS CODE COMPILER</h3>
+                      </div>
+                      <span className="bg-violet-500/10 text-violet-400 border border-violet-500/20 text-[9px] font-bold px-2 py-0.5 rounded-full">Interactive playground</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider block">Write code:</span>
+                        <textarea
+                          value={playgroundCode}
+                          onChange={(e) => setPlaygroundCode(e.target.value)}
+                          className="w-full h-40 bg-black/60 border border-white/10 text-emerald-400 font-mono text-[11px] p-3 rounded-xl focus:outline-none focus:border-violet-500 leading-relaxed"
+                          spellCheck="false"
+                        ></textarea>
+                        <button
+                          onClick={executePlaygroundCode}
+                          className="w-full glow-btn-primary py-2 text-xs font-bold uppercase tracking-wider"
+                        >
+                          ⚙️ Execute Script
+                        </button>
+                      </div>
+
+                      <div className="space-y-2">
+                        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider block">Console output logs:</span>
+                        <pre className="w-full h-[210px] bg-black/85 border border-white/10 text-gray-300 font-mono text-[10px] p-3 rounded-xl overflow-y-auto leading-relaxed whitespace-pre-wrap">
+                          {playgroundOutput}
+                        </pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Column 2: Player Sidebar: Syllabus, AI Copilot Doubt Solver */}
+                <div className="glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-6">
+                  <div>
+                    {/* Header Tabs */}
+                    <div className="flex border-b border-white/5 mb-4 text-center">
+                      <button 
+                        onClick={() => setPlayerSidebarTab('syllabus')} 
+                        className={`flex-1 pb-2 text-[10px] font-bold uppercase tracking-wider ${playerSidebarTab === 'syllabus' ? 'border-b-2 border-blue-500 text-white' : 'text-gray-500 hover:text-white'}`}
+                      >
+                        Syllabus
+                      </button>
+                      <button 
+                        onClick={() => setPlayerSidebarTab('copilot')} 
+                        className={`flex-1 pb-2 text-[10px] font-bold uppercase tracking-wider ${playerSidebarTab === 'copilot' ? 'border-b-2 border-blue-500 text-white' : 'text-gray-500 hover:text-white'}`}
+                      >
+                        Ask Aura AI
+                      </button>
+                    </div>
+
+                    {/* SIDEBAR TAB A: LESSON LISTS & EXAM TRIGGERS */}
+                    {playerSidebarTab === 'syllabus' && (
+                      <div className="space-y-5">
+                        
+                        {/* GRADUATION CERTIFICATE DRAWER */}
+                        {progress[activeCourse.id]?.quizPassed ? (
+                          <div className="p-4 bg-gradient-to-br from-violet-950/20 to-blue-950/20 border border-violet-500/30 rounded-xl text-center space-y-3">
+                            <span className="text-3xl block animate-pulse">🏆</span>
+                            <span className="text-[10px] font-extrabold text-white tracking-widest uppercase">GRADUATE VERIFIED</span>
+                            
+                            <div className="p-3 bg-black/60 border border-white/10 rounded-lg text-left space-y-1 relative overflow-hidden font-display">
+                              <span className="text-[7px] text-violet-400 font-bold uppercase tracking-wider block">AuraLearn AI Credential</span>
+                              <h4 className="text-[8px] font-extrabold text-white leading-tight uppercase">{activeCourse.title}</h4>
+                              <div className="flex justify-between items-center text-[6px] text-gray-500 border-t border-white/5 pt-1.5 mt-2">
+                                <span>GRADUATE: {user.name}</span>
+                                <span>SCORE: {progress[activeCourse.id]?.quizScore}%</span>
+                              </div>
+                            </div>
+
+                            <button onClick={() => window.print()} className="w-full glow-btn-primary !py-1.5 text-[9px] uppercase font-bold">Print Record</button>
+                          </div>
+                        ) : progress[activeCourse.id]?.percentComplete === 100 ? (
+                          /* INLINE QUIZ TRIGGER */
+                          <div className="p-4 bg-gradient-to-br from-blue-950/10 to-violet-950/15 border border-blue-500/25 rounded-xl text-center space-y-3 animate-pulse">
+                            <span className="text-3xl block">📝</span>
+                            <h4 className="font-semibold text-xs text-white">Final Exam Unlocked!</h4>
+                            <p className="text-[10px] text-gray-400 leading-relaxed">Complete your dynamic exam to release your verified graduation credential.</p>
+                            
+                            <form onSubmit={(e) => { e.preventDefault(); handleQuizSubmit(activeCourse.id); }} className="space-y-4 text-left border-t border-white/5 pt-3 mt-2">
+                              {activeCourse.quizzes.map((q, idx) => (
+                                <div key={idx} className="space-y-1.5">
+                                  <p className="text-[10px] font-semibold text-white leading-relaxed">{idx + 1}. {q.question}</p>
+                                  <div className="space-y-1">
+                                    {q.options.map((opt, oIdx) => (
+                                      <label key={oIdx} className={`flex items-center gap-2 p-1.5 rounded border text-[9px] cursor-pointer transition-colors ${quizAnswers[idx] === oIdx ? 'bg-blue-500/10 border-blue-500 text-white' : 'bg-white/5 border-transparent text-gray-400 hover:bg-white/10'}`}>
+                                        <input 
+                                          type="radio" 
+                                          name={`q-${idx}`}
+                                          checked={quizAnswers[idx] === oIdx}
+                                          onChange={() => setQuizAnswers(prev => ({ ...prev, [idx]: oIdx }))}
+                                          className="hidden" 
+                                        />
+                                        <span>{opt}</span>
+                                      </label>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                              <button type="submit" className="w-full glow-btn-primary !py-2 text-[10px] font-bold">Submit Answers</button>
+                            </form>
+                          </div>
+                        ) : (
+                          /* SYLLABUS LIST GAUGE */
+                          <div className="p-3 bg-white/5 border border-white/5 rounded-xl space-y-1.5">
+                            <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Video Progress</span>
+                            <div className="flex items-center justify-between text-[10px] text-gray-500">
+                              <span>{progress[activeCourse.id]?.completedLessons.length || 0} of {activeCourse.lessons.length} complete</span>
+                              <span>{progress[activeCourse.id]?.percentComplete || 0}%</span>
+                            </div>
+                            <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                              <div className="bg-blue-500 h-full" style={{ width: `${progress[activeCourse.id]?.percentComplete || 0}%` }}></div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Lessons List Checklist */}
+                        <div className="space-y-2">
+                          <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest block">Lectures Sequence</span>
+                          {activeCourse.lessons.map((lesson, idx) => {
+                            const isCompleted = progress[activeCourse.id]?.completedLessons.includes(`${activeCourse.id}-${idx + 1}`);
+                            
+                            return (
+                              <div 
+                                key={idx}
+                                onClick={() => setActiveLessonIdx(idx)}
+                                className={`p-3 rounded-xl border flex items-center justify-between gap-4 cursor-pointer transition-all ${
+                                  idx === activeLessonIdx 
+                                    ? 'bg-blue-600/10 border-blue-500/60' 
+                                    : 'bg-white/5 border-transparent hover:border-white/5'
+                                }`}
+                              >
+                                <div className="flex items-center gap-3">
+                                  <div 
+                                    onClick={(e) => { e.stopPropagation(); handleToggleLesson(activeCourse.id, `${activeCourse.id}-${idx + 1}`); }}
+                                    className={`w-4 h-4 rounded border flex items-center justify-center text-[9px] font-bold ${isCompleted ? 'bg-emerald-500 border-emerald-400 text-white' : 'border-gray-600'}`}
+                                  >
+                                    {isCompleted && '✓'}
+                                  </div>
+                                  <div>
+                                    <span className="text-[9px] text-gray-500 font-bold block">PART {lesson.order}</span>
+                                    <span className="text-xs font-semibold text-white leading-tight line-clamp-1">{lesson.title}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                      </div>
+                    )}
+
+                    {/* ====================================================
+                        SIDEBAR TAB B: DYNAMIC AI DOUBT SOLVER AGENT (RESOLVES DOUBT SYSTEM!)
+                       ==================================================== */}
+                    {playerSidebarTab === 'copilot' && (
+                      <div className="flex flex-col h-[420px] justify-between text-xs space-y-4">
+                        
+                        {/* Messages Area */}
+                        <div className="flex-1 overflow-y-auto space-y-3 pr-1 scrollbar-thin max-h-[250px]">
+                          {copilotMsgs.map((m, i) => (
+                            <div key={i} className={`flex flex-col max-w-[85%] ${m.sender === 'user' ? 'ml-auto items-end' : 'items-start'}`}>
+                              <div className={`p-2.5 rounded-2xl leading-relaxed ${m.sender === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-white/5 border border-white/5 text-gray-200 rounded-tl-none'}`} style={{ whiteSpace: 'pre-wrap' }}>
+                                {m.text}
+                              </div>
+                            </div>
+                          ))}
+                          {aiTyping && (
+                            <div className="flex items-center gap-1.5 p-2 bg-white/5 border border-white/5 rounded-xl rounded-tl-none max-w-[45px]">
+                              <div className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce"></div>
+                              <div className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce delay-100"></div>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* ADVANCED AI HELPER PRESETS BUTTONS */}
+                        <div className="space-y-1.5 border-t border-white/5 pt-3">
+                          <span className="text-[8px] font-bold text-gray-500 uppercase tracking-widest block mb-1">Aura AI Doubt Helper Presets:</span>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <button 
+                              type="button"
+                              onClick={() => askCopilotDoubt("Explain Self-Attention and Transformer Mechanics.")}
+                              className="bg-white/5 border border-white/10 hover:border-blue-500/35 hover:bg-blue-500/5 text-[9px] text-gray-300 font-semibold p-1.5 rounded-lg text-left"
+                            >
+                              💡 Explain Attention Matrices
+                            </button>
+                            <button 
+                              type="button"
+                              onClick={() => askCopilotDoubt("Explain React Hooks and state logic.")}
+                              className="bg-white/5 border border-white/10 hover:border-blue-500/35 hover:bg-blue-500/5 text-[9px] text-gray-300 font-semibold p-1.5 rounded-lg text-left"
+                            >
+                              💡 Explain React hooks
+                            </button>
+                            <button 
+                              type="button"
+                              onClick={() => askCopilotDoubt("Explain Libuv and Node Event Loop.")}
+                              className="bg-white/5 border border-white/10 hover:border-blue-500/35 hover:bg-blue-500/5 text-[9px] text-gray-300 font-semibold p-1.5 rounded-lg text-left"
+                            >
+                              💡 Explain Node Event Loop
+                            </button>
+                            <button 
+                              type="button"
+                              onClick={() => askCopilotDoubt("Explain Zero-Trust cloud network hardening.")}
+                              className="bg-white/5 border border-white/10 hover:border-blue-500/35 hover:bg-blue-500/5 text-[9px] text-gray-300 font-semibold p-1.5 rounded-lg text-left"
+                            >
+                              💡 Explain Zero-Trust security
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Input Form */}
+                        <form onSubmit={(e) => { e.preventDefault(); if(chatInput.trim()){ askCopilotDoubt(chatInput); setChatInput(''); } }} className="flex gap-1.5 border-t border-white/5 pt-3">
+                          <input 
+                            type="text" 
+                            value={chatInput} 
+                            onChange={(e) => setChatInput(e.target.value)}
+                            placeholder="Type your coding doubt..." 
+                            className="flex-1 glass-input !py-1.5 !px-2.5 text-[11px]" 
+                          />
+                          <button type="submit" className="glow-btn-primary !py-1.5 !px-3 text-xs font-semibold">Ask</button>
+                        </form>
+                      </div>
+                    )}
+
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+          </main>
+
+          <footer className="w-full border-t border-white/5 bg-[#030712] py-8 text-center text-xs text-gray-500 shrink-0">
+            <p>© {new Date().getFullYear()} AuraLearn AI Inc. Standing as a premium standalone interactive preview hub.</p>
+          </footer>
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
