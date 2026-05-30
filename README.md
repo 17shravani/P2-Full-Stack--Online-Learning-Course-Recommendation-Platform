@@ -1,4 +1,6 @@
 # AuraLearn AI: Next-Generation Online Learning & Course Recommendation Platform
+<img width="1024" height="1024" alt="P2 output" src="https://github.com/user-attachments/assets/1fea7ee3-9d02-4cbb-be29-bddc59edbcb3" />
+
 
 AuraLearn AI is a premium, enterprise-grade, full-stack learning platform. Designed as a high-fidelity digital EdTech ecosystem, it solves the "learner discovery paradox" through a dual-engine hybrid recommendation pipeline coupled with an immersive cinematic lecture player, automated multiple-choice competency testing, and a simulated "AI Study Copilot Agent" (Aura).
 
